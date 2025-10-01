@@ -1,0 +1,27 @@
+    <div class="mx-auto max-w-screen-xl">
+        @switch (productState.state.status()) {
+            @case ('loading') {
+                <p>Loading...</p>
+            }
+            @case ('error') {
+                <p>Error</p>
+            }
+            @default {
+                  <div class="flex justify-end my-6">
+                <section>
+                    <div class="example-button-row">
+                        
+                            <button matButton="outlined" type="button" (click)="changePage()">Cambiar pagina</button>
+                       
+                    </div>
+                </section>
+                <mat-divider/>
+            </div>
+            <div class="grid grid-cols-[repeat(4,300px)] gap-6">
+                @for (product of productState.state.products(); track product) {
+                    <app-product-card class="block" [product]="product"/>  
+                }
+            </div>
+            }
+        }
+    </div>
